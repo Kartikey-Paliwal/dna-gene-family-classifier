@@ -104,3 +104,8 @@
   - Synthase (50%), often confused with phosphatase and synthetase, likely due to shared sequence patterns in enzymes that build molecules.
 3.Which two families are confused most? Is there a biological reason?
  -Tyrosine kinase ↔ phosphatase: both act on tyrosine and share signalling domains, so their DNA has similar k-mers.
+
+## Day 7-8: Model comparison
+- Compared Naive Bayes, Logistic Regression and Random Forest on the same split.
+- Logistic Regression won (accuracy 0.870, macro F1 0.865) vs Random Forest 0.821 and Naive Bayes 0.578.
+- So a model that learns a weight per k-mer beats simple counting; the extra 16 s of training is worth it.
