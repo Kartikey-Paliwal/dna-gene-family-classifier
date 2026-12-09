@@ -36,7 +36,7 @@ Biologists usually identify what a gene does with experiments or alignment tools
 - Logistic Regression learns a weight per k-mer and beats simple counting (Naive Bayes) by about 29 points.
 - The confusion matrix below is from Naive Bayes. Its biggest confusion was **tyrosine kinase vs tyrosine phosphatase** (~25% each way). Both act on the same amino acid (tyrosine) and are signalling proteins, so the confusion is biologically plausible.
 
-![Confusion matrix](figures/confusion_matrix.png)
+![Confusion matrix](confusion%20matrix%20chart%20.png)
 
 ### Effect of k
 Logistic Regression, same split, only k changed:
@@ -49,7 +49,7 @@ Logistic Regression, same split, only k changed:
 | 6 | 4,466 | 0.870 |
 | 8 | 65,444 | 0.918 |
 
-![Accuracy vs k](figures/accuracy_vs_k.png)
+![Accuracy vs k](accuracy%20vs%20k%20chart.png)
 
 Accuracy kept rising up to k = 8. I used k = 6 for the later experiments as a practical balance (4,466 vs 65,444 features), so k = 8 was not tested in the cross-species and leakage experiments. I did not test k above 8.
 
