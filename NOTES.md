@@ -132,3 +132,12 @@
 
 ### Check question
 1. Why does accuracy change with k? Small k gives few, very common words that appear in every family; large k gives many rare words the model rarely sees twice (sparse data); a middle value balances both.
+
+## Day 10: Cross-species test
+- Trained Logistic Regression (k=6) on cleaned human data; tested on cleaned chimp and dog using the human k-mer vocabulary.
+- Results: chimp X, dog Y.
+- So accuracy should fall with evolutionary distance; chimp is near-copies of human genes, so dog is the better generalisation test.
+
+### Check questions
+1. Why transform only? The vectorizer learns its vocabulary from human data; chimp and dog must use the same columns the model learned, and must stay unseen.
+2. Does it match evolutionary distance? TODO: confirm with my numbers.
