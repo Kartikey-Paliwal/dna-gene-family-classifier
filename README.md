@@ -1,5 +1,3 @@
-# dna-gene-family-classifier
-
 # DNA Gene Family Classifier
 
 Predicting a gene's family (e.g. kinase, ion channel, transcription factor) from its raw DNA sequence using k-mers and machine learning.
@@ -22,8 +20,8 @@ Biologists usually identify what a gene does with experiments or alignment tools
 ## Method
 1. **Explore** class balance, sequence lengths (5 to 18,921 bases), duplicates.
 2. **Clean** by removing 751 exact duplicates and fragments under 50 bases (4,380 to 3,606 sequences).
-3. **k-mers:** split each sequence into overlapping 6-letter "words" (e.g. ATGCCC), like words in a sentence.
-4. **Vectorize:** count k-mers per sequence (CountVectorizer), giving a 3,606 x ~4,100 feature matrix. This also fixes the variable-length problem.
+3. **k-mers:** split each sequence into overlapping k-letter "words" (k = 6 for most experiments, e.g. ATGCCC), like words in a sentence.
+4. **Vectorize:** count k-mers per sequence (CountVectorizer), giving a 3,606 x 4,466 feature matrix for k = 6. This also fixes the variable-length problem.
 5. **Train and evaluate** on a stratified 80/20 split, compared against a majority-class baseline.
 
 ## Results (human data, test set)
@@ -36,31 +34,53 @@ Biologists usually identify what a gene does with experiments or alignment tools
 | **Logistic Regression** | **0.870** | **0.865** |
 
 - Logistic Regression learns a weight per k-mer and beats simple counting (Naive Bayes) by about 29 points.
-- With Naive Bayes, the biggest confusion was **tyrosine kinase vs tyrosine phosphatase** (~25% each way). Both act on the same amino acid (tyrosine) and are signalling proteins, so the confusion is biologically plausible.
+- The confusion matrix below is from Naive Bayes. Its biggest confusion was **tyrosine kinase vs tyrosine phosphatase** (~25% each way). Both act on the same amino acid (tyrosine) and are signalling proteins, so the confusion is biologically plausible.
+
+![Confusion matrix](figures/confusion_matrix.png)
 
 ### Effect of k
-TODO: add accuracy vs k plot and one-line conclusion (Day 9).
+Logistic Regression, same split, only k changed:
+
+| k | Features | Accuracy |
+|---|---|---|
+| 3 | 84 | 0.558 |
+| 4 | 336 | 0.688 |
+| 5 | 1,245 | 0.809 |
+| 6 | 4,466 | 0.870 |
+| 8 | 65,444 | 0.918 |
+
+![Accuracy vs k](figures/accuracy_vs_k.png)
+
+Accuracy kept rising up to k = 8. I used k = 6 for the later experiments as a practical balance (4,466 vs 65,444 features), so k = 8 was not tested in the cross-species and leakage experiments. I did not test k above 8.
 
 ### Cross-species test (train on human, test on chimp and dog)
-TODO: add results table and interpretation (Day 10). Expectation: chimp (closer to human) scores higher than dog.
+Logistic Regression (k = 6) trained on cleaned human data, tested on cleaned chimp and dog using the human k-mer vocabulary.
+
+| Test species | Accuracy | Macro F1 |
+|---|---|---|
+| Chimp | 0.992 | 0.993 |
+| Dog | 0.815 | 0.799 |
+
+Accuracy falls with evolutionary distance. Chimp genes are near-copies of human genes, so 0.992 is a sanity check, not proof of generalisation. Dog (0.815) is the more meaningful test.
 
 ### What the model learned
-TODO: top k-mers per family (Day 11).
+The Logistic Regression weights give the top k-mers per family, for example `tttctg` / `ctttct` (tyrosine phosphatase, overlapping) and GC-rich `ccccgg`, `ctcccc` (transcription factor). These are predictive patterns, not confirmed motifs: several look like GC-content, repeat or start-codon (`atgccc` in synthetase) effects, and confirming a motif would need motif databases or experiments.
 
 ## Why the accuracy is honest
-Many tutorials on this dataset report ~98% because exact duplicates end up in both train and test sets (data leakage). I removed duplicates before splitting.
-TODO: add a cleaned vs uncleaned comparison (Day 12).
+Many tutorials on this dataset report much higher accuracy, probably because duplicate sequences end up in both train and test sets (data leakage). I removed duplicates before splitting. Measured on my data with the same model and split rule: **0.907 with duplicates vs 0.870 without**, so duplicates inflated accuracy by about 3.7 points in my split.
 
 ## Limitations
 - Single train/test split; differences of 1-2 points are not reliable (no cross-validation yet).
 - Only exact duplicates were removed. Near-identical sequences (e.g. gene variants) may still leak between train and test.
 - Classes are imbalanced (transcription factor about 5x larger than ion channel).
 - Longer sequences have larger k-mer counts, so the model may partly use length.
+- Cross-species test uses k = 6; chimp results are inflated by near-identical sequences.
 - Dataset has 7 coarse families; this is not a general-purpose function predictor.
 
 ## Future work
 - Normalize counts (TF-IDF) and use cross-validation.
 - Similarity-based train/test split to avoid near-duplicate leakage.
+- Rerun the cross-species test with k = 8.
 - Protein language model embeddings (e.g. ESM-2).
 - Streamlit app: paste a sequence, get a predicted family.
 
