@@ -106,6 +106,29 @@
  -Tyrosine kinase ↔ phosphatase: both act on tyrosine and share signalling domains, so their DNA has similar k-mers.
 
 ## Day 7-8: Model comparison
-- Compared Naive Bayes, Logistic Regression and Random Forest on the same split.
-- Logistic Regression won (accuracy 0.870, macro F1 0.865) vs Random Forest 0.821 and Naive Bayes 0.578.
-- So a model that learns a weight per k-mer beats simple counting; the extra 16 s of training is worth it.
+
+### What I did
+- Saved the notebook to GitHub and wrote a short Week 1 summary.
+- Trained Naive Bayes, Logistic Regression and Random Forest on the same train/test split.
+- Compared accuracy, macro F1 and training time.
+
+### Result
+- Logistic Regression 0.870 (macro F1 0.865), Random Forest 0.821, Naive Bayes 0.578, baseline 0.305.
+- So a model that learns a weight for each k-mer beats simple counting, and the extra 16 s of training is worth it.
+
+### Check questions
+1. How does Random Forest make a decision? It builds many decision trees on random samples of the data and takes a majority vote of their predictions.
+2. Why is a model's test score more trustworthy when train and test scores are close? It means the model isn't just memorising the training data, so the test score reflects how it will do on new sequences.
+
+## Day 9: Effect of k
+
+### What I did
+- Rebuilt the k-mer features for k = 3, 4, 5, 6, 8 and trained Logistic Regression on each, using the same split so only k changed.
+- Plotted test accuracy against k.
+
+### Result
+- k = 3 gave only 84 features and 0.558 accuracy. TODO: add the other k values and the plot from my table.
+- So very short k-mers are too common to tell families apart. TODO: state which k worked best and why.
+
+### Check question
+1. Why does accuracy change with k? Small k gives few, very common words that appear in every family; large k gives many rare words the model rarely sees twice (sparse data); a middle value balances both.
