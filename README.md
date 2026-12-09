@@ -89,7 +89,7 @@ Python, pandas, scikit-learn, matplotlib, kagglehub, Google Colab.
 
 ## Repo structure
 - `01_exploration.ipynb`: full analysis
-- `figures/`: charts
+- `accuracy_vs_k.png`, `confusion_matrix.png`: charts
 - `NOTES.md`: daily learning log
 
 ## How to run
