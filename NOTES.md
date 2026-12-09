@@ -150,3 +150,12 @@
 ### Check questions
 1. A large positive weight means seeing that k-mer more often pushes the prediction toward that family.
 2. Weights show prediction, not biological function; confirming a motif needs databases or experiments.
+
+## Day 12: Leakage check
+- Trained the same Logistic Regression (k=6) with and without exact duplicates, using the same split rule.
+- With duplicates 0.907, without duplicates 0.870.
+- So duplicates inflate accuracy because copies land in both train and test; the lower number is the honest one, though near-duplicates may still leak.
+
+### Check questions
+1. Duplicates in both train and test let the model "see the answer", inflating the score.
+2. The lower number is honest because the test set contains only unseen sequences.
