@@ -34,7 +34,7 @@ Biologists usually identify what a gene does with experiments or alignment tools
 | **Logistic Regression** | **0.870** | **0.865** |
 
 - Logistic Regression learns a weight per k-mer and beats simple counting (Naive Bayes) by about 29 points.
-- The confusion matrix below is from Naive Bayes. Its biggest confusion was **tyrosine kinase vs tyrosine phosphatase** (~25% each way). Both act on the same amino acid (tyrosine) and are signalling proteins, so the confusion is biologically plausible.
+- The confusion matrix below is from Naive Bayes. Its biggest confusion was **tyrosine kinase vs tyrosine phosphatase** (~25% each way). Both act on the same amino acid (tyrosine) and are signalling proteins, so the confusion may reflect shared biology.
 
 ![Confusion matrix](confusion%20matrix%20chart%20.png)
 
@@ -64,7 +64,7 @@ Logistic Regression (k = 6) trained on cleaned human data, tested on cleaned chi
 Accuracy falls with evolutionary distance. Chimp genes are near-copies of human genes, so 0.992 is a sanity check, not proof of generalisation. Dog (0.815) is the more meaningful test.
 
 ### What the model learned
-The Logistic Regression weights give the top k-mers per family, for example `tttctg` / `ctttct` (tyrosine phosphatase, overlapping) and GC-rich `ccccgg`, `ctcccc` (transcription factor). These are predictive patterns, not confirmed motifs: several look like GC-content, repeat or start-codon (`atgccc` in synthetase) effects, and confirming a motif would need motif databases or experiments.
+The Logistic Regression weights give the top k-mers per family, for example `tttctg` / `ctttct` (tyrosine phosphatase, overlapping) and GC-rich `ccccgg`, `ctcccc` (transcription factor). These are predictive patterns, not confirmed motifs: several may reflect GC-content, repeat or start-codon (`atgccc` in synthetase) effects (not tested), and confirming a motif would need motif databases or experiments.
 
 ## Why the accuracy is honest
 Many tutorials on this dataset report much higher accuracy, probably because duplicate sequences end up in both train and test sets (data leakage). I removed duplicates before splitting. Measured on my data with the same model and split rule: **0.907 with duplicates vs 0.870 without**, so duplicates inflated accuracy by about 3.7 points in my split.
