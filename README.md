@@ -2,6 +2,8 @@
 
 Predicting a gene's family (e.g. kinase, ion channel, transcription factor) from its raw DNA sequence using k-mers and machine learning.
 
+**Key results:** Logistic Regression reaches 87% accuracy (30% baseline); 81.5% on dog sequences when trained on human; removing duplicate sequences lowered accuracy from 90.7% to 87.0% in my split.
+
 ## The problem
 Biologists usually identify what a gene does with experiments or alignment tools like BLAST, which match a sequence against a database of known ones. This project asks: **can a model learn the sequence patterns that define each gene family and classify new sequences directly?**
 
