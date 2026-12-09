@@ -49,7 +49,7 @@ Logistic Regression, same split, only k changed:
 | 6 | 4,466 | 0.870 |
 | 8 | 65,444 | 0.918 |
 
-![Accuracy vs k](accuracy%20vs%20k%20chart.png)
+![Accuracy vs k](accuracy_vs_k.png)
 
 Accuracy kept rising up to k = 8. I used k = 6 for the later experiments as a practical balance (4,466 vs 65,444 features), so k = 8 was not tested in the cross-species and leakage experiments. I did not test k above 8.
 
