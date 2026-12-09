@@ -141,3 +141,12 @@
 ### Check questions
 1. Why transform only? The vectorizer learns its vocabulary from human data; chimp and dog must use the same columns the model learned, and must stay unseen.
 2. Does it match evolutionary distance? TODO: confirm with my numbers.
+
+## Day 11: Top k-mers per family
+- Read the Logistic Regression weights (coef_) to list the top 8 k-mers for each family.
+- Top k-mers: TODO (add 2-3 examples from my output).
+- So the model's k-mers are predictive patterns, but not proven functional motifs without checking motif databases.
+
+### Check questions
+1. A large positive weight means seeing that k-mer more often pushes the prediction toward that family.
+2. Weights show prediction, not biological function; confirming a motif needs databases or experiments.
